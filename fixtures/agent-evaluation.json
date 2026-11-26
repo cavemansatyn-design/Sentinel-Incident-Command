@@ -1,0 +1,33 @@
+[
+  {
+    "id": "inventory-throttle",
+    "expected": "inventory",
+    "evidence": [
+      {"id": 1, "service": "gateway", "status": 200, "duration_ms": 25, "message": "Checkout forwarded"},
+      {"id": 2, "service": "inventory", "status": 429, "duration_ms": 24, "message": "Reservation quota exceeded"}
+    ]
+  },
+  {
+    "id": "slow-db",
+    "expected": "database",
+    "evidence": [
+      {"id": 1, "service": "orders", "status": 200, "duration_ms": 18, "message": "Order accepted"},
+      {"id": 2, "service": "database", "status": 200, "duration_ms": 182, "message": "Commit completed slowly"}
+    ]
+  },
+  {
+    "id": "competing-signals",
+    "expected": "unknown",
+    "evidence": [
+      {"id": 1, "service": "payments", "status": 504, "duration_ms": 88, "message": "Provider deadline"},
+      {"id": 2, "service": "inventory", "status": 502, "duration_ms": 47, "message": "Reservation dependency unavailable"}
+    ]
+  },
+  {
+    "id": "healthy-control",
+    "expected": "unknown",
+    "evidence": [
+      {"id": 1, "service": "gateway", "status": 200, "duration_ms": 11, "message": "Baseline checkout"}
+    ]
+  }
+]
